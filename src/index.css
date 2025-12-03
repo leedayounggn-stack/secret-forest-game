@@ -1,0 +1,765 @@
+/* 기본 스타일 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #333;
+  overflow: hidden;
+}
+
+/* App 컨테이너 */
+.app {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* 메뉴 스타일 */
+.menu-container {
+  width: 100%;
+  max-width: 600px;
+  padding: 40px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.5s ease-out;
+}
+
+.menu-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.menu-title {
+  font-size: 2.5em;
+  color: #667eea;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.menu-subtitle {
+  font-size: 1.2em;
+  color: #999;
+  font-style: italic;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.menu-button {
+  padding: 15px 30px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.menu-button.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.menu-button.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+}
+
+.menu-button:not(.primary):not(.secondary) {
+  background: #f0f0f0;
+  color: #333;
+  border: 2px solid #ddd;
+}
+
+.menu-button:not(.primary):not(.secondary):hover {
+  background: #e8e8e8;
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.menu-button.secondary {
+  background: #ff6b6b;
+  color: white;
+}
+
+.menu-button.secondary:hover {
+  background: #ff5252;
+  transform: translateY(-3px);
+}
+
+.back-button {
+  background: #f0f0f0;
+  color: #333;
+  border: 2px solid #ddd;
+  padding: 10px 20px;
+  font-size: 1em;
+}
+
+.back-button:hover {
+  background: #e8e8e8;
+  border-color: #667eea;
+}
+
+/* 저장 슬롯 스타일 */
+.save-slots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.save-slot {
+  padding: 20px;
+  background: #f8f8f8;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.save-slot.has-data {
+  border-color: #667eea;
+  background: #f0f5ff;
+}
+
+.save-slot.has-data:hover {
+  background: #e8f0ff;
+  transform: translateX(5px);
+}
+
+.save-slot.empty {
+  opacity: 0.6;
+  color: #999;
+}
+
+.slot-number {
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+
+.slot-time,
+.slot-scene,
+.slot-points {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.delete-button {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  font-size: 1.2em;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-button:hover {
+  background: #ff5252;
+  transform: scale(1.1);
+}
+
+/* 게임 컨테이너 */
+.game-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  overflow: hidden;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.game-header .back-button,
+.save-button {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.game-header .back-button:hover,
+.save-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+.save-button:active {
+  transform: translateY(0);
+}
+
+.game-stats {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.points {
+  font-size: 1.2em;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+/* 장면(Scene) 스타일 */
+.scene-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+}
+
+.scene {
+  width: 100%;
+  max-width: 800px;
+}
+
+.scene-container {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.scene-title {
+  font-size: 2.2em;
+  color: #667eea;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.scene-content {
+  margin-bottom: 40px;
+}
+
+.scene-image {
+  margin-bottom: 20px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.scene-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scene-text {
+  font-size: 1.2em;
+  line-height: 1.8;
+  color: #333;
+  text-align: justify;
+  background: #f8f9fa;
+  padding: 30px;
+  border-left: 5px solid #667eea;
+  border-radius: 10px;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+}
+
+.typing-cursor {
+  animation: blink 0.7s infinite;
+  margin-left: 3px;
+}
+
+/* 선택지 컨테이너 스타일 */
+.choices-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: slideUp 0.5s ease-out;
+}
+
+.choice-button {
+  padding: 16px 24px;
+  font-size: 1.1em;
+  border: 2px solid #667eea;
+  background: white;
+  color: #667eea;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.choice-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.choice-button:hover {
+  color: white;
+  border-color: transparent;
+  transform: translateX(10px);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+}
+
+.choice-button:hover::before {
+  left: 0;
+}
+
+.choice-button:active {
+  transform: translateX(8px) scale(0.98);
+}
+
+.choice-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 엔딩 화면 스타일 */
+.ending-screen {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px;
+}
+
+.ending-container {
+  width: 100%;
+  max-width: 700px;
+  background: white;
+  border-radius: 20px;
+  padding: 50px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.5s ease-out;
+  text-align: center;
+}
+
+.ending-title {
+  font-size: 2.5em;
+  color: #667eea;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.ending-description {
+  font-size: 1.1em;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+.ending-points-detail {
+  background: #f0f5ff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  border-left: 4px solid #667eea;
+}
+
+.ending-points {
+  font-size: 1.2em;
+  color: #333;
+  margin: 10px 0;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.points-value {
+  color: #667eea;
+  font-weight: bold;
+  font-size: 1.4em;
+  padding: 5px 15px;
+  background: white;
+  border-radius: 5px;
+}
+
+.ending-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* 모달 스타일 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 20px 20px 0 0;
+}
+
+.modal-header h2 {
+  font-size: 2em;
+  margin: 0;
+}
+
+.close-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.modal-body {
+  padding: 30px;
+}
+
+/* 통계 스타일 */
+.stat-item {
+  margin-bottom: 30px;
+}
+
+.stat-item h3 {
+  font-size: 1.3em;
+  color: #667eea;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.stat-value {
+  font-size: 1.8em;
+  color: #764ba2;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 30px;
+  background: #f0f0f0;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+.endings-list {
+  list-style: none;
+  padding: 0;
+}
+
+.ending-item {
+  background: #f8f9fa;
+  border-left: 4px solid #667eea;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.ending-item:hover {
+  background: #f0f5ff;
+  transform: translateX(5px);
+}
+
+.ending-title {
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 8px;
+  font-size: 1.1em;
+}
+
+.ending-description {
+  color: #666;
+  line-height: 1.6;
+  font-size: 0.95em;
+}
+
+.no-data {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+  font-style: italic;
+}
+
+/* 게임 저장 관련 스타일 */
+.save-instruction {
+  font-size: 1.1em;
+  color: #333;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.save-slots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.save-slot-button {
+  padding: 16px;
+  background: #f8f9fa;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  font-size: 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.save-slot-button:hover {
+  background: #f0f5ff;
+  border-color: #667eea;
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+}
+
+.save-slot-button:active {
+  transform: translateX(3px);
+}
+
+.slot-number {
+  font-weight: bold;
+  color: #667eea;
+  font-size: 1.1em;
+}
+
+.slot-info {
+  font-size: 0.85em;
+  color: #999;
+}
+
+.save-message {
+  text-align: center;
+  padding: 12px;
+  background: #f0f5ff;
+  color: #667eea;
+  border-left: 4px solid #667eea;
+  border-radius: 5px;
+  font-weight: bold;
+  animation: slideUp 0.3s ease;
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.fade-out {
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .menu-container {
+    padding: 30px 20px;
+    margin: 20px;
+  }
+
+  .menu-title {
+    font-size: 2em;
+  }
+
+  .scene-wrapper {
+    padding: 20px;
+  }
+
+  .scene-text {
+    font-size: 1em;
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .choice-button {
+    font-size: 1em;
+    padding: 14px 20px;
+  }
+
+  .ending-container {
+    padding: 30px 20px;
+  }
+
+  .ending-title {
+    font-size: 1.8em;
+  }
+
+  .game-header {
+    padding: 15px 20px;
+    flex-wrap: wrap;
+  }
+
+  .game-stats {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-title {
+    font-size: 1.5em;
+  }
+
+  .scene-title {
+    font-size: 1.6em;
+  }
+
+  .scene-text {
+    font-size: 0.95em;
+  }
+
+  .choice-button {
+    font-size: 0.95em;
+    padding: 12px 16px;
+  }
+
+  .ending-container {
+    padding: 20px 15px;
+  }
+}
